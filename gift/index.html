@@ -1,0 +1,424 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Visual Novel Final Conclusion App</title>
+<link rel="stylesheet" href="../Css/style.css">
+</head>
+<body>
+
+<div class="page-wrapper">
+    <div class="app-container">
+
+        <!-- 1. واجهة الكيبورد الرئيسية -->
+        <div class="main-view" id="mainView">
+            <div class="avatar-frame" id="avatarFrame">
+                <img src="../img/main.png" alt="Profile">
+                <!-- <span class="avatar-placeholder">مكان الصورة</span> -->
+            </div>
+
+            <div class="display-screen" id="displayScreen"></div>
+
+            <div class="keypad" id="keypad" dir="ltr">
+                <button class="key-btn" data-value="1">1</button>
+                <button class="key-btn" data-value="2">2</button>
+                <button class="key-btn" data-value="3">3</button>
+                <button class="key-btn" data-value="4">4</button>
+                <button class="key-btn" data-value="5">5</button>
+                <button class="key-btn" data-value="6">6</button>
+                <button class="key-btn" data-value="7">7</button>
+                <button class="key-btn" data-value="8">8</button>
+                <button class="key-btn" data-value="9">9</button>
+                <button class="key-btn zero-btn" data-value="0">0</button>
+            </div>
+
+            <div class="action-bar">
+                <button class="action-btn" id="clearBtn">مسح الكل</button>
+                <button class="action-btn" id="backspaceBtn">حذف رقم</button>
+            </div>
+        </div>
+
+        <!-- 2. قائمة الدعوة (قبول / رفض) -->
+        <div class="modal-overlay hidden" id="invitationModal">
+            <div class="modal-card">
+
+                <div class="header-small-img-container" dir="ltr">
+                    <span class="header-side-line"></span>
+
+                    <div class="header-emblem">
+                        <span class="header-crown">♛</span>
+                    </div>
+
+                    <div class="header-title">
+                        <span class="header-family">T O G A M I</span>
+                        <span class="header-subtitle">ROYAL INVITATION</span>
+                    </div>
+
+                    <span class="header-side-line"></span>
+                </div>
+
+                <!-- الصورة الرئيسية مع إطار Gothic Victorian -->
+                <div class="main-invite-frame">
+
+                    <div class="main-invite-img-container">
+                        <img
+                            src="../img/Gothic Chessboard Connivance.png"
+                            alt="Banner"
+                            class="main-invite-img"
+                        >
+                    </div>
+
+                    <svg
+                        class="invite-ornament"
+                        viewBox="0 0 1000 600"
+                        preserveAspectRatio="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true"
+                    >
+                        <defs>
+                            <linearGradient id="silverFrame" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#d5c9e5"/>
+                                <stop offset="45%" stop-color="#827b9e"/>
+                                <stop offset="100%" stop-color="#c9b8df"/>
+                            </linearGradient>
+
+                            <filter id="purpleGlow">
+                                <feGaussianBlur stdDeviation="3" result="blur"/>
+                                <feMerge>
+                                    <feMergeNode in="blur"/>
+                                    <feMergeNode in="SourceGraphic"/>
+                                </feMerge>
+                            </filter>
+                        </defs>
+
+                        <!-- الإطار الخارجي -->
+                        <rect x="17" y="17" width="966" height="566"
+                              rx="5"
+                              fill="none"
+                              stroke="url(#silverFrame)"
+                              stroke-width="2"
+                              opacity=".9"/>
+
+                        <!-- الإطار الداخلي -->
+                        <rect x="25" y="25" width="950" height="550"
+                              rx="3"
+                              fill="none"
+                              stroke="#aaa0c2"
+                              stroke-width=".8"
+                              opacity=".5"/>
+
+                        <!-- التاج الملكي -->
+                        <g transform="translate(500 19)" filter="url(#purpleGlow)">
+                            <path d="M-29 0 L-37 -12 L-21 -5 L-13 -25 L0 -9 L13 -25 L21 -5 L37 -12 L29 0 Z"
+                                  fill="#a99cbd"
+                                  stroke="#ded3ed"
+                                  stroke-width="1.5"/>
+
+                            <path d="M-29 5 H29 L24 11 H-24 Z"
+                                  fill="#c9bddb"/>
+
+                            <circle cx="-37" cy="-12" r="3" fill="#e0d5ee"/>
+                            <circle cx="37" cy="-12" r="3" fill="#e0d5ee"/>
+                            <circle cx="0" cy="-9" r="3" fill="#e0d5ee"/>
+                        </g>
+
+                        <!-- الزخرفة العلوية -->
+                        <path d="M35 17 H455 M545 17 H965"
+                              stroke="#bcb0d1"
+                              stroke-width="1.5"
+                              fill="none"/>
+
+                        <path d="M455 17 L466 9 L477 17 L466 25 Z"
+                              fill="#a99cbd"/>
+
+                        <path d="M545 17 L534 9 L523 17 L534 25 Z"
+                              fill="#a99cbd"/>
+
+                        <!-- زخارف الركن العلوي الأيسر -->
+                        <g fill="none" stroke="#c3b5d7" stroke-width="2">
+                            <path d="M17 110 Q35 80 65 78 Q80 75 92 50 Q100 35 115 34"/>
+                            <path d="M17 70 Q35 40 62 40 Q75 40 85 25"/>
+                            <path d="M28 17 Q40 32 40 48"/>
+                            <path d="M50 17 Q63 29 63 43"/>
+                            <path d="M17 150 Q40 130 48 105"/>
+                        </g>
+
+                        <!-- زخارف الركن العلوي الأيمن -->
+                        <g fill="none" stroke="#c3b5d7" stroke-width="2">
+                            <path d="M983 110 Q965 80 935 78 Q920 75 908 50 Q900 35 885 34"/>
+                            <path d="M983 70 Q965 40 938 40 Q925 40 915 25"/>
+                            <path d="M972 17 Q960 32 960 48"/>
+                            <path d="M950 17 Q937 29 937 43"/>
+                            <path d="M983 150 Q960 130 952 105"/>
+                        </g>
+
+                        <!-- زخارف الركن السفلي الأيسر -->
+                        <g fill="none" stroke="#c3b5d7" stroke-width="2">
+                            <path d="M17 490 Q35 520 65 522 Q80 525 92 550 Q100 565 115 566"/>
+                            <path d="M17 530 Q35 560 62 560 Q75 560 85 575"/>
+                            <path d="M28 583 Q40 568 40 552"/>
+                            <path d="M50 583 Q63 571 63 557"/>
+                        </g>
+
+                        <!-- زخارف الركن السفلي الأيمن -->
+                        <g fill="none" stroke="#c3b5d7" stroke-width="2">
+                            <path d="M983 490 Q965 520 935 522 Q920 525 908 550 Q900 565 885 566"/>
+                            <path d="M983 530 Q965 560 938 560 Q925 560 915 575"/>
+                            <path d="M972 583 Q960 568 960 552"/>
+                            <path d="M950 583 Q937 571 937 557"/>
+                        </g>
+
+                        <!-- الورود الزخرفية -->
+                        <g fill="none" stroke="#d2c2e3" stroke-width="1.8"
+                           filter="url(#purpleGlow)">
+
+                            <g transform="translate(74 76)">
+                                <circle r="9"/>
+                                <path d="M0 -13 Q13 -13 10 0 Q8 9 0 5 Q-8 2 -4 -7 Q0 -13 6 -5"/>
+                                <path d="M-14 0 Q-20 -12 -8 -17 M14 0 Q20 -12 8 -17"/>
+                                <path d="M-10 12 Q-18 18 -22 8 M10 12 Q18 18 22 8"/>
+                            </g>
+
+                            <g transform="translate(926 76)">
+                                <circle r="9"/>
+                                <path d="M0 -13 Q13 -13 10 0 Q8 9 0 5 Q-8 2 -4 -7 Q0 -13 6 -5"/>
+                                <path d="M-14 0 Q-20 -12 -8 -17 M14 0 Q20 -12 8 -17"/>
+                                <path d="M-10 12 Q-18 18 -22 8 M10 12 Q18 18 22 8"/>
+                            </g>
+
+                            <g transform="translate(74 524)">
+                                <circle r="9"/>
+                                <path d="M0 -13 Q13 -13 10 0 Q8 9 0 5 Q-8 2 -4 -7 Q0 -13 6 -5"/>
+                                <path d="M-14 0 Q-20 -12 -8 -17 M14 0 Q20 -12 8 -17"/>
+                                <path d="M-10 12 Q-18 18 -22 8 M10 12 Q18 18 22 8"/>
+                            </g>
+
+                            <g transform="translate(926 524)">
+                                <circle r="9"/>
+                                <path d="M0 -13 Q13 -13 10 0 Q8 9 0 5 Q-8 2 -4 -7 Q0 -13 6 -5"/>
+                                <path d="M-14 0 Q-20 -12 -8 -17 M14 0 Q20 -12 8 -17"/>
+                                <path d="M-10 12 Q-18 18 -22 8 M10 12 Q18 18 22 8"/>
+                            </g>
+                        </g>
+
+                        <!-- الزخارف الجانبية -->
+                        <g fill="none" stroke="#a99cbd" stroke-width="1.5">
+                            <path d="M17 180 Q40 200 17 220 Q0 240 17 260"/>
+                            <path d="M17 380 Q40 400 17 420 Q0 440 17 460"/>
+
+                            <path d="M983 180 Q960 200 983 220 Q1000 240 983 260"/>
+                            <path d="M983 380 Q960 400 983 420 Q1000 440 983 460"/>
+                        </g>
+
+                        <!-- تفاصيل ماسية -->
+                        <g fill="#c8b9dc">
+                            <path d="M17 300 L24 307 L17 314 L10 307 Z"/>
+                            <path d="M983 300 L990 307 L983 314 L976 307 Z"/>
+                        </g>
+
+                    </svg>
+                </div>
+
+                <p class="invite-text">لديك الدعوة من بياكويا!</p>
+
+                <div class="modal-buttons">
+                    <button class="modal-btn accept-btn" id="acceptBtn">قبول</button>
+                    <button class="modal-btn reject-btn" id="rejectBtn">رفض</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. شاشة حوار القبول الأولى -->
+        <div class="dialog-overlay hidden" id="acceptDialogOverlay">
+            <div class="dialog-wrapper">
+                <div class="dialog-vertical-img-container">
+                    <img src="../img/0e792c06364f3421f9860260ec20afd9.png" alt="Accept 1" class="dialog-vertical-img">
+                </div>
+
+                <div class="dialog-container">
+                    <div class="dialog-box">
+                        <p class="dialog-text">
+                            أوه، لقد جئت أخيراً! للحظة ظننت أنك هربت عندما اكتشفت أن موعدك معي
+                        </p>
+                    </div>
+
+                    <div class="dialog-avatar-frame">
+                        <img src="../img/3356949e37974fa78f12834eb59b6f01.png" alt="Character" class="dialog-avatar-img">
+                    </div>
+                </div>
+
+                <button class="dialog-back-btn" id="completeBtn1">اكمل</button>
+            </div>
+        </div>
+
+        <!-- 4. شاشة حوار القبول الثانية -->
+        <div class="dialog-overlay hidden" id="secondAcceptDialogOverlay">
+            <div class="dialog-wrapper">
+                <div class="dialog-vertical-img-container">
+                    <img src="../img/photo1.png" alt="Accept 2" class="dialog-vertical-img">
+                </div>
+
+                <div class="dialog-container">
+                    <div class="dialog-box">
+                        <p class="dialog-text">
+                            هل تعرفين ما المميز في هذا اليوم؟ إنه يوم ميلادك ظننت أني سأدع هذه المناسبة تمر دون أن أفعل شيئاً؟
+                        </p>
+                    </div>
+
+                    <div class="dialog-avatar-frame">
+                        <img src="../img/3356949e37974fa78f12834eb59b6f01.png" alt="Character" class="dialog-avatar-img">
+                    </div>
+                </div>
+
+                <button class="dialog-back-btn" id="completeBtn2">اكمل</button>
+            </div>
+        </div>
+
+        <!-- 5. شاشة حوار القبول الثالثة -->
+        <div class="dialog-overlay hidden" id="thirdAcceptDialogOverlay">
+            <div class="dialog-wrapper">
+                <div class="dialog-vertical-img-container dialog-img-3-container">
+                    <img src="../img/photo2.png" alt="Accept 3" class="dialog-vertical-img dialog-img-3">
+                </div>
+
+                <div class="dialog-container">
+                    <div class="dialog-box">
+                        <p class="dialog-text">
+                            حسنًا، بما أنك أصبحت أكبر بعام، آمل أن تكوني قد اكتسبت شيئًا من الحكمة. عيد ميلاد سعيد. أتمنى أن يكون عامك القادم أفضل من سابقه.
+                        </p>
+                    </div>
+
+                    <div class="dialog-avatar-frame">
+                        <img src="../img/3356949e37974fa78f12834eb59b6f01.png" alt="Character" class="dialog-avatar-img">
+                    </div>
+                </div>
+
+                <button class="dialog-back-btn special-long-btn" id="completeBtn3">لم أكن أتوقع أن تحتفل معي...</button>
+            </div>
+        </div>
+
+        <!-- 6. شاشة حوار القبول الرابعة -->
+        <div class="dialog-overlay hidden" id="fourthAcceptDialogOverlay">
+            <div class="dialog-wrapper">
+                <div class="dialog-vertical-img-container">
+                    <img src="../img/photo3.png" alt="Accept 4" class="dialog-vertical-img">
+                </div>
+
+                <div class="dialog-container">
+                    <div class="dialog-box">
+                        <p class="dialog-text">
+                            لا تجعلي الأمر يبدو وكأنه إنجاز عظيم أردتُ فقط أن يكون يومكِ مميزًا، هذا كل ما في الأمر
+                        </p>
+                    </div>
+
+                    <div class="dialog-avatar-frame">
+                        <img src="../img/3356949e37974fa78f12834eb59b6f01.png" alt="Character" class="dialog-avatar-img">
+                    </div>
+                </div>
+
+                <button class="dialog-back-btn" id="completeBtn4">اكمل</button>
+            </div>
+        </div>
+
+        <!-- 7. شاشة حوار القبول الخامسة -->
+        <div class="dialog-overlay hidden" id="fifthAcceptDialogOverlay">
+            <div class="dialog-wrapper">
+                <div class="dialog-vertical-img-container dialog-img-5-container">
+                    <img src="../img/photo4.png" alt="Accept 5" class="dialog-vertical-img dialog-img-5">
+                </div>
+
+                <div class="dialog-container">
+                    <div class="dialog-box">
+                        <p class="dialog-text">
+                            كدت أنسى الأمر الأهم... هذه هديلك افتحيه
+                        </p>
+                    </div>
+
+                    <div class="dialog-avatar-frame">
+                        <img src="../img/3356949e37974fa78f12834eb59b6f01.png" alt="Character" class="dialog-avatar-img">
+                    </div>
+                </div>
+
+                <button class="dialog-back-btn" id="openGiftBtn">فتح هدية</button>
+            </div>
+        </div>
+
+        <!-- 8. شاشة حوار القبول السادسة -->
+        <div class="dialog-overlay hidden" id="sixthAcceptDialogOverlay">
+            <div class="dialog-wrapper">
+                <div class="dialog-vertical-img-container dialog-img-6-container">
+                    <img src="../img/photo5.png" alt="Accept 6" class="dialog-vertical-img dialog-img-6">
+                </div>
+
+                <div class="dialog-container">
+                    <div class="dialog-box">
+                        <p class="dialog-text">
+                            إنها دمية تشبهني احتفظي بها معك. وحين ترينها تذكري أن هناك شخصًا تمنى لك يومًا سعيدًا
+                        </p>
+                    </div>
+
+                    <div class="dialog-avatar-frame">
+                        <img src="../img/3356949e37974fa78f12834eb59b6f01.png" alt="Character" class="dialog-avatar-img">
+                    </div>
+                </div>
+
+                <button class="dialog-back-btn" id="finalCuteBtn">لطيف</button>
+            </div>
+        </div>
+
+        <!-- 9. شاشة حوار القبول السابعة والأخيرة -->
+        <div class="dialog-overlay hidden" id="seventhAcceptDialogOverlay">
+            <div class="dialog-wrapper">
+                <div class="dialog-vertical-img-container dialog-img-7-container">
+                    <img src="../img/photo6.png" alt="Accept 7" class="dialog-vertical-img dialog-img-7">
+                </div>
+
+                <div class="dialog-container">
+                    <div class="dialog-box">
+                        <p class="dialog-text">
+                            عيد ميلاد سعيد يا عزيزتي. وهذا ليس وداعًا، اتفقنا؟<br>
+                            لدينا مواعيد كثيرة لم نعشها بعد. اعتني بنفسك فأنا أحب ابتسامتك
+                        </p>
+                    </div>
+
+                    <div class="dialog-avatar-frame">
+                        <img src="../img/3356949e37974fa78f12834eb59b6f01.png" alt="Character" class="dialog-avatar-img">
+                    </div>
+                </div>
+
+                <button class="dialog-back-btn" id="finalReturnBtn">رجوع</button>
+            </div>
+        </div>
+
+        <!-- 10. شاشة حوار الرفض -->
+        <div class="dialog-overlay hidden" id="rejectDialogOverlay">
+            <div class="dialog-wrapper">
+                <div class="dialog-vertical-img-container dialog-img-reject-container">
+                    <img src="../img/23194e8a3e8f833767f95a065b4b1c08.png" alt="Reject" class="dialog-vertical-img dialog-img-reject">
+                </div>
+
+                <div class="dialog-container">
+                    <div class="dialog-box">
+                        <p class="dialog-text">
+                            ترفضين عرضي؟<br>
+                            يبدو أنك نسيت مع من تتحدثين. لا تجبريني على تكرار كلامي مرتين.
+                        </p>
+                    </div>
+
+                    <div class="dialog-avatar-frame">
+                        <img src="../img/3356949e37974fa78f12834eb59b6f01.png" alt="Character" class="dialog-avatar-img">
+                    </div>
+                </div>
+
+                <button class="dialog-back-btn" id="backToInviteBtn">رجوع</button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script src="../Js/script.js"></script>
+</body>
+</html>
