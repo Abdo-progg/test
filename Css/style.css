@@ -1,0 +1,945 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    background: #07090f;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    overflow: hidden;
+}
+
+/* الخلفية الخارجية المتمددة */
+.page-wrapper {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    background: radial-gradient(circle at top center, #141a2b 0%, #07090f 75%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+}
+
+/* مساحة المحتوى المتمددة */
+.app-container {
+    width: 100%;
+    max-width: 560px;
+    height: 100%;
+    max-height: 1100px;
+    padding: clamp(14px, 2.8dvh, 28px) clamp(16px, 4vw, 28px);
+    background: radial-gradient(circle at center, rgba(24, 33, 54, 0.55) 0%, rgba(10, 14, 24, 0.35) 75%, transparent 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    transition: max-width 0.25s ease, max-height 0.25s ease, padding 0.25s ease;
+}
+
+/* ==========================================
+   1. الواجهة الرئيسية (الكيبورد)
+   ========================================== */
+
+.main-view {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.main-view.fade-out {
+    opacity: 0;
+    transform: scale(0.95);
+    pointer-events: none;
+}
+
+/* ==========================================
+   BYAKUYA GOTHIC PORTRAIT FRAME
+   إطار الصورة الرئيسية في شاشة الباسورد
+   ========================================== */
+
+.avatar-frame {
+    width: clamp(155px, 51vw, 245px);
+    height: clamp(185px, 31dvh, 290px);
+
+    position: relative;
+    isolation: isolate;
+
+    padding: 9px;
+    margin-bottom: clamp(14px, 2.5dvh, 26px);
+
+    background:
+        linear-gradient(145deg,
+            #25202b 0%,
+            #101019 45%,
+            #29202a 100%);
+
+    border: 1px solid #8f8292;
+    border-radius: 15px;
+
+    box-shadow:
+        0 0 25px rgba(0, 0, 0, 0.85),
+        0 0 16px rgba(155, 135, 160, 0.15),
+        inset 0 0 15px rgba(190, 170, 190, 0.08);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: visible;
+    flex-shrink: 0;
+
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+/* الإطار الفضي الداخلي */
+
+.avatar-frame::before {
+    content: "";
+    position: absolute;
+    inset: 4px;
+
+    border: 1px solid rgba(190, 177, 195, 0.65);
+    border-radius: 11px;
+
+    box-shadow:
+        inset 0 0 8px rgba(180, 160, 190, 0.08),
+        0 0 5px rgba(180, 160, 190, 0.12);
+
+    pointer-events: none;
+    z-index: 3;
+}
+
+/* الزخارف النباتية والورود */
+
+.avatar-frame::after {
+    content: "";
+    position: absolute;
+    inset: -9px;
+
+    pointer-events: none;
+    z-index: 4;
+
+    background:
+
+        /* الوردة العلوية اليسرى */
+        radial-gradient(circle at 3% 5%,
+            #a98d9d 0 2px,
+            transparent 2.8px),
+
+        radial-gradient(circle at 5% 3%,
+            #786071 0 3px,
+            transparent 3.8px),
+
+        radial-gradient(circle at 7% 5%,
+            #a98d9d 0 2px,
+            transparent 2.8px),
+
+        /* الوردة العلوية اليمنى */
+        radial-gradient(circle at 97% 5%,
+            #a98d9d 0 2px,
+            transparent 2.8px),
+
+        radial-gradient(circle at 95% 3%,
+            #786071 0 3px,
+            transparent 3.8px),
+
+        radial-gradient(circle at 93% 5%,
+            #a98d9d 0 2px,
+            transparent 2.8px),
+
+        /* الوردة السفلية اليسرى */
+        radial-gradient(circle at 3% 95%,
+            #a98d9d 0 2px,
+            transparent 2.8px),
+
+        radial-gradient(circle at 5% 97%,
+            #786071 0 3px,
+            transparent 3.8px),
+
+        radial-gradient(circle at 7% 95%,
+            #a98d9d 0 2px,
+            transparent 2.8px),
+
+        /* الوردة السفلية اليمنى */
+        radial-gradient(circle at 97% 95%,
+            #a98d9d 0 2px,
+            transparent 2.8px),
+
+        radial-gradient(circle at 95% 97%,
+            #786071 0 3px,
+            transparent 3.8px),
+
+        radial-gradient(circle at 93% 95%,
+            #a98d9d 0 2px,
+            transparent 2.8px);
+
+    filter: drop-shadow(0 0 3px rgba(150, 115, 145, 0.3));
+}
+
+/* الصورة نفسها */
+
+.avatar-frame img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    border-radius: 9px;
+
+    position: relative;
+    z-index: 1;
+
+    display: block;
+}
+
+/* تأثير بسيط عند مرور الماوس */
+
+.avatar-frame:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 0 30px rgba(0, 0, 0, 0.9),
+        0 0 20px rgba(155, 135, 160, 0.25),
+        inset 0 0 18px rgba(190, 170, 190, 0.1);
+}
+
+.avatar-placeholder, .placeholder-text {
+    font-size: clamp(0.8rem, 2.4vw, 0.95rem);
+    color: #6b7a99;
+}
+
+.display-screen {
+    width: 90%;
+    max-width: 410px;
+    height: clamp(36px, 5dvh, 48px);
+    background: rgba(18, 24, 38, 0.85);
+    border: 1px solid rgba(216, 210, 190, 0.30);
+    border-radius: 12px;
+    margin-bottom: clamp(16px, 2.6dvh, 28px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: clamp(1rem, 3vw, 1.2rem);
+    letter-spacing: 3px;
+    color: #8b9bb8;
+    box-shadow:
+        inset 0 0 10px rgba(216, 210, 190, 0.055),
+        0 0 12px rgba(65, 90, 145, 0.16);
+    flex-shrink: 0;
+}
+
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(11px, 3vw, 18px);
+    width: 100%;
+    max-width: 410px;
+    direction: ltr;
+}
+
+.key-btn {
+    background: linear-gradient(135deg, #28334d 0%, #171e2e 100%);
+    border-radius: 14px;
+    border: 1px solid rgba(216, 210, 190, 0.22);
+    color: #e2e8f5;
+    font-size: clamp(1.2rem, 3.8vw, 1.5rem);
+    font-weight: 500;
+    height: clamp(46px, 6.8dvh, 64px);
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.85),
+                0 0 20px rgba(65, 90, 145, 0.48),
+                0 0 10px rgba(216, 210, 190, 0.10),
+                inset 0 1px 2px rgba(255, 255, 255, 0.25),
+                inset 0 -2px 4px rgba(0, 0, 0, 0.6);
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.key-btn:hover {
+    background: linear-gradient(135deg, #324061 0%, #1d263b 100%);
+    border-color: rgba(216, 210, 190, 0.58);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.9), 0 0 25px rgba(90, 125, 195, 0.62), 0 0 12px rgba(216, 210, 190, 0.13);
+    transform: translateY(-2px);
+}
+
+.key-btn:active {
+    transform: scale(0.95) translateY(1px);
+}
+
+.zero-btn {
+    grid-column: 2;
+    width: 100%;
+}
+
+.action-bar {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 410px;
+    margin-top: clamp(14px, 2.5dvh, 26px);
+    direction: rtl;
+}
+
+.action-btn {
+    background: transparent;
+    border: 1px dashed #323f5c;
+    color: #7082a3;
+    padding: clamp(6px, 1.1dvh, 9px) clamp(14px, 3.5vw, 20px);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: clamp(0.8rem, 2.3vw, 0.92rem);
+}
+
+/* ==========================================
+   2. قائمة الدعوة (قبول / رفض)
+   ========================================== */
+
+.modal-overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(7, 9, 15, 0.78);
+    backdrop-filter: blur(8px);
+    z-index: 10;
+    opacity: 1;
+    visibility: visible;
+    padding: clamp(14px, 3vw, 24px);
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.modal-overlay.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.modal-card {
+    width: 100%;
+    max-width: 440px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform: scale(1);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.modal-overlay.hidden .modal-card {
+    transform: scale(0.85);
+}
+
+/* ==========================================
+   TOGAMI ROYAL INVITATION HEADER
+   ========================================== */
+
+.header-small-img-container {
+    width: 82%;
+    max-width: 290px;
+    height: clamp(54px, 7dvh, 64px);
+
+    margin-bottom: clamp(10px, 1.8dvh, 16px);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 11px;
+
+    position: relative;
+    overflow: hidden;
+
+    border: 1px solid rgba(181, 190, 211, 0.48);
+    border-radius: 5px;
+
+    background:
+        linear-gradient(
+            110deg,
+            rgba(12, 18, 32, 0.96),
+            rgba(27, 36, 57, 0.96),
+            rgba(12, 18, 32, 0.96)
+        );
+
+    box-shadow:
+        0 0 14px rgba(65, 90, 145, 0.16),
+        inset 0 0 12px rgba(169, 180, 210, 0.055);
+}
+
+/* الخطوط الجانبية */
+.header-side-line {
+    width: 19%;
+    max-width: 48px;
+    height: 1px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(190, 198, 218, 0.75),
+        transparent
+    );
+}
+
+/* التاج */
+.header-emblem {
+    width: 32px;
+    height: 32px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border: 1px solid rgba(190, 198, 218, 0.55);
+    border-radius: 50%;
+
+    background: rgba(5, 9, 19, 0.65);
+
+    box-shadow:
+        0 0 9px rgba(130, 155, 210, 0.16),
+        inset 0 0 7px rgba(190, 198, 218, 0.08);
+
+    flex-shrink: 0;
+}
+
+.header-crown {
+    color: #d5d9e5;
+    font-size: 19px;
+    line-height: 1;
+
+    text-shadow: 0 0 8px rgba(190, 198, 218, 0.35);
+}
+
+/* الكتابة */
+.header-title {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    gap: 3px;
+    min-width: 105px;
+}
+
+.header-family {
+    color: #e0e4ef;
+
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+
+    text-shadow: 0 0 8px rgba(150, 170, 210, 0.25);
+}
+
+.header-subtitle {
+    color: #929db8;
+
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 7px;
+    letter-spacing: 2.2px;
+}
+
+/* تفاصيل الإضاءة */
+.header-small-img-container::after {
+    content: "";
+    position: absolute;
+    inset: 3px;
+
+    border: 1px solid rgba(190, 198, 218, 0.10);
+    border-radius: 3px;
+
+    pointer-events: none;
+}
+
+/* ==========================================
+   GOTHIC VICTORIAN FLORAL FRAME
+   الإطار الزخرفي للصورة الرئيسية
+   ========================================== */
+
+.main-invite-frame {
+    position: relative;
+    isolation: isolate;
+
+    width: 100%;
+    height: clamp(210px, 32dvh, 310px);
+
+    margin-bottom: clamp(14px, 2.5dvh, 24px);
+
+    padding: 9px;
+
+    flex-shrink: 0;
+}
+
+/* حاوية الصورة */
+
+.main-invite-frame .main-invite-img-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+
+    margin: 0;
+
+    border: 1px solid rgba(169, 156, 189, 0.45);
+    border-radius: 9px;
+
+    background: #100e1c;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 0 25px rgba(0, 0, 0, 0.75),
+        0 0 15px rgba(115, 91, 160, 0.18),
+        inset 0 0 15px rgba(160, 140, 195, 0.08);
+}
+
+/* الصورة الرئيسية */
+
+.main-invite-frame .main-invite-img {
+    width: 116%;
+    height: 110%;
+
+    object-fit: cover;
+    object-position: center;
+
+    display: block;
+
+    transition: transform 0.5s ease;
+}
+
+/* إطار SVG الزخرفي */
+
+.invite-ornament {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    z-index: 3;
+
+    pointer-events: none;
+
+    overflow: visible;
+}
+
+/* تأثير عند مرور الماوس */
+
+.main-invite-frame:hover .main-invite-img {
+    transform: scale(1.025);
+}
+
+.main-invite-frame:hover .invite-ornament {
+    filter: drop-shadow(0 0 3px rgba(165, 140, 205, 0.35));
+}
+
+/* ==========================================
+   نص الدعوة والأزرار
+   ========================================== */
+
+.invite-text {
+    color: #e2e8f5;
+    font-size: clamp(1.1rem, 3.6vw, 1.4rem);
+    font-weight: 600;
+    margin-bottom: clamp(16px, 2.6dvh, 26px);
+    text-align: center;
+    text-shadow: 0 0 10px rgba(110, 140, 190, 0.4);
+}
+
+.modal-buttons {
+    display: flex;
+    gap: clamp(12px, 3.5vw, 20px);
+    width: 100%;
+    justify-content: center;
+}
+
+.modal-btn {
+    flex: 1;
+    max-width: 165px;
+    height: clamp(42px, 5.8dvh, 52px);
+    border-radius: 12px;
+    font-size: clamp(0.95rem, 2.9vw, 1.1rem);
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid rgba(216, 210, 190, 0.24);
+    background: linear-gradient(135deg, #28334d 0%, #171e2e 100%);
+    color: #e2e8f5;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.7), 0 0 13px rgba(65, 90, 145, 0.42), 0 0 8px rgba(216, 210, 190, 0.08);
+    transition: all 0.2s;
+}
+
+/* ==========================================
+   3. شاشات الحوار
+   ========================================== */
+
+.dialog-overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: rgba(7, 9, 15, 0.85);
+    backdrop-filter: blur(10px);
+    z-index: 20;
+    opacity: 1;
+    visibility: visible;
+    padding: clamp(12px, 2.4dvh, 24px) clamp(14px, 3.8vw, 24px);
+    transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.4s ease;
+}
+
+.dialog-overlay.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.dialog-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    max-width: 500px;
+    transform: translateY(0);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dialog-overlay.hidden .dialog-wrapper {
+    transform: translateY(20px);
+}
+
+/* حاوية الصور الطولية العامة */
+
+.dialog-vertical-img-container {
+    width: 100%;
+    max-width: min(82vw, 375px);
+    height: clamp(220px, 45dvh, 410px);
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    margin-bottom: clamp(12px, 2dvh, 20px);
+    flex-shrink: 1;
+}
+
+.dialog-vertical-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+/* صورة 3 */
+
+.dialog-img-3-container {
+    max-width: min(90vw, 440px);
+    height: clamp(245px, 45dvh, 455px);
+}
+
+.dialog-img-3 {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transform: scale(1.08);
+}
+
+/* صورة 5 */
+
+.dialog-img-5-container {
+    width: 100%;
+    max-width: min(86vw, 410px);
+    height: clamp(240px, 44dvh, 445px);
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.dialog-img-5 {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: right top;
+    transform: scale(1.16);
+    transform-origin: right top;
+    display: block;
+}
+
+/* صورة 6 */
+
+.dialog-img-6-container {
+    width: 100%;
+    max-width: min(82vw, 385px);
+    height: clamp(220px, 41dvh, 410px);
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.dialog-img-6 {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    transform: scale(1.1);
+    transform-origin: center top;
+    display: block;
+}
+
+/* صورة 7 */
+
+.dialog-img-7-container {
+    max-width: min(92vw, 460px);
+    height: clamp(255px, 47dvh, 475px);
+}
+
+.dialog-img-7 {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transform: scale(1.1);
+}
+
+/* صورة الرفض */
+
+.dialog-img-reject-container {
+    width: 100%;
+    max-width: min(92vw, 460px);
+    height: clamp(255px, 47dvh, 475px);
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.dialog-img-reject {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transform: scale(1.12);
+    display: block;
+}
+
+/* ==========================================
+   صندوق الحوار والصورة الدائرية
+   ========================================== */
+
+.dialog-container {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    margin-bottom: clamp(14px, 2.4dvh, 24px);
+    flex-shrink: 0;
+}
+
+.dialog-box {
+    flex: 1;
+    background: linear-gradient(135deg, rgba(24, 32, 50, 0.95) 0%, rgba(13, 17, 27, 0.95) 100%);
+    border: 1px solid rgba(216, 210, 190, 0.24);
+    border-radius: 16px;
+    padding: clamp(11px, 1.8dvh, 16px) clamp(14px, 3.4vw, 22px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8),
+                0 0 20px rgba(45, 60, 95, 0.42),
+                0 0 10px rgba(216, 210, 190, 0.09),
+                inset 0 1px 2px rgba(255, 255, 255, 0.15);
+    position: relative;
+    margin-left: clamp(10px, 2.6vw, 14px);
+}
+
+.dialog-box::after {
+    content: '';
+    position: absolute;
+    left: -9px;
+    top: 50%;
+    transform: translateY(-50%);
+    border-width: 9px 9px 9px 0;
+    border-style: solid;
+    border-color: transparent rgba(24, 32, 50, 0.95) transparent transparent;
+    display: block;
+    width: 0;
+    z-index: 3;
+}
+
+.dialog-box::before {
+    content: '';
+    position: absolute;
+    left: -11px;
+    top: 50%;
+    transform: translateY(-50%);
+    border-width: 10px 10px 10px 0;
+    border-style: solid;
+    border-color: transparent rgba(110, 140, 190, 0.5) transparent transparent;
+    display: block;
+    width: 0;
+    z-index: 2;
+}
+
+.dialog-text {
+    color: #e2e8f5;
+    font-size: clamp(11px, 3vw, 13.5px);
+    font-weight: 500;
+    letter-spacing: 0.4px;
+    word-spacing: 1px;
+    line-height: 1.65;
+    text-align: right;
+}
+
+.dialog-avatar-frame {
+    width: clamp(76px, 21vw, 112px);
+    height: clamp(76px, 21vw, 112px);
+    min-width: clamp(76px, 21vw, 112px);
+    border-radius: 50%;
+    border: 2px solid rgba(216, 210, 190, 0.42);
+    background: radial-gradient(circle at top, rgba(35, 48, 76, 0.95) 0%, rgba(13, 17, 27, 0.98) 100%);
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.78), 0 0 13px rgba(216, 210, 190, 0.10), 0 0 12px rgba(75, 108, 175, 0.30);
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 4;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.dialog-avatar-frame:hover {
+    transform: scale(1.04);
+    border-color: rgba(216, 210, 190, 0.68);
+    box-shadow: 0 0 22px rgba(0, 0, 0, 0.82), 0 0 16px rgba(216, 210, 190, 0.16), 0 0 16px rgba(95, 132, 205, 0.42);
+}
+
+.dialog-avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    border-radius: 50%;
+    display: block;
+}
+
+.placeholder-text-small {
+    font-size: 0.65rem;
+    color: #6b7a99;
+    text-align: center;
+}
+
+/* ==========================================
+   أزرار التنقل أسفل الحوار
+   ========================================== */
+
+.dialog-back-btn {
+    width: clamp(130px, 40vw, 175px);
+    height: clamp(40px, 5.4dvh, 48px);
+    border-radius: 12px;
+    font-size: clamp(0.88rem, 2.8vw, 1rem);
+    font-weight: 500;
+    cursor: pointer;
+    border: 1px solid rgba(216, 210, 190, 0.24);
+    background: linear-gradient(135deg, #28334d 0%, #171e2e 100%);
+    color: #e2e8f5;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.7), 0 0 13px rgba(65, 90, 145, 0.42), 0 0 8px rgba(216, 210, 190, 0.08);
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    flex-shrink: 0;
+}
+
+.special-long-btn {
+    width: auto;
+    max-width: 92%;
+    padding: 0 clamp(14px, 4vw, 24px);
+    font-size: clamp(0.8rem, 2.5vw, 0.95rem);
+}
+
+.dialog-back-btn:hover {
+    background: linear-gradient(135deg, #324061 0%, #1d263b 100%);
+    border-color: rgba(216, 210, 190, 0.58);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.8), 0 0 18px rgba(90, 125, 195, 0.58), 0 0 10px rgba(216, 210, 190, 0.12);
+    transform: translateY(-2px);
+}
+
+.dialog-back-btn:active {
+    transform: scale(0.95) translateY(1px);
+}
+
+/* ==========================================
+   الشاشات الصغيرة
+   ========================================== */
+
+@media (max-width: 380px) {
+    .main-invite-frame {
+        padding: 7px;
+        height: clamp(190px, 29dvh, 260px);
+    }
+}
+
+/* ==========================================
+   الشاشات القصيرة جداً
+   ========================================== */
+
+@media (max-height: 620px) {
+    .avatar-frame {
+        width: 120px;
+        height: 140px;
+        margin-bottom: 10px;
+    }
+
+    .display-screen {
+        margin-bottom: 12px;
+        height: 32px;
+    }
+
+    .keypad {
+        gap: 8px;
+    }
+
+    .key-btn {
+        height: 40px;
+        font-size: 1.05rem;
+    }
+
+    .main-invite-frame {
+        height: 33dvh;
+        min-height: 150px;
+        max-height: 220px;
+        margin-bottom: 12px;
+    }
+
+    .dialog-vertical-img-container,
+    .dialog-img-3-container,
+    .dialog-img-5-container,
+    .dialog-img-6-container,
+    .dialog-img-7-container,
+    .dialog-img-reject-container {
+        height: 33dvh;
+    }
+
+    .dialog-avatar-frame {
+        width: 66px;
+        height: 66px;
+        min-width: 66px;
+    }
+}
